@@ -17,8 +17,8 @@ Differential gene expression analysis was conducted using DESeq2 Bioconductor pa
 
 workflow:
 - RNA-seq STAR counts were obtained for TCGA-BRCA project using the TCGAbiolinks R/Bioconductor package
-- Basal-like, Luminal-A and Normal samples were selected
-- Differential expression analysis was performed using DESeq2
+- Basal-like, Luminal-A and Normal samples were selected and adjascent tumor samples to normal samples were removed from luminal_A and Basal categories 
+- Differential expression analysis was performed using DESeq2 (filtering formlow count genes (<10 counts))
 - Differentially expressed genes for HSPGs were identified based on statistical significance p-adj < 0.05.
 - Results for HSPGs for each comparison was plotted using ggplot2.
 
@@ -29,8 +29,9 @@ Expression correlation analysis was performed between target genes in Normal, Lu
 workflow:
 - Count data were transformed using the variance stabilizing transformation (VST) presented in DESeq2
 - VST-transformed expression values for our target genes were used for correlation analysis.
-- Spearman correlation coefficients were calculated between target genes using "stat-cor()" function from ggpubr package.
-- Correlation plots with p-values  were generated using ggplot2.
+- Spearman correlation coefficients were calculated between target genes using "cor.test() method spearman" .
+- Adjusted p-values were generated (p.adjust(P_value, method = "BH").
+- Correlations were adjusted for tumor purity.
 
 ## Files
 - "TCGA_BRCA_HSPGs_Expression_Analysis.R"

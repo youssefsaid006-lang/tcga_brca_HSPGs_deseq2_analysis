@@ -266,7 +266,7 @@ data("Tumor.purity", package = "TCGAbiolinks")
 brca_purity <- Tumor.purity %>%
   filter(Cancer.type == "BRCA") %>%
   mutate(sample_prefix = substr(Sample.ID, 1, 15),
-         CPE = as.numeric(gsub(",", ".", as.character(CPE)))) %>%   # decimal comma in source
+         CPE = as.numeric(gsub(",", ".", as.character(CPE)))) %>%   
   filter(!is.na(CPE)) %>%
   distinct(sample_prefix, .keep_all = TRUE) %>%
   dplyr::select(sample_prefix, CPE)
@@ -312,7 +312,7 @@ print(purity_adjusted_results, digits = 4)
 
 
 
-# ---- Citations and session info ----
+# ---- Citations ----
 citation("TCGAbiolinks")
 citation("SummarizedExperiment")
 citation("DESeq2")
@@ -320,4 +320,4 @@ citation("dplyr")
 citation("tidyr")
 citation("ppcor")
 citation("ggplot2")
-sessionInfo()
+
